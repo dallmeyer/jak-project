@@ -5,6 +5,9 @@
 ;; name in dgo: fmv-player
 ;; dgos: ENGINE, GAME
 
+(define-extern fmv-memcpy (function pointer pointer uint int))
+(set! fmv-memcpy memcpy)
+
 ;; DECOMP BEGINS
 
 (define *subtitles-text* (the-as game-text-info #f))
@@ -592,7 +595,7 @@
              #f
              44
              (bucket-id hud-draw-hud-alpha)
-             #f
+             (the-as string #f)
              arg0
              )
            )
@@ -632,7 +635,7 @@
               #f
               44
               (bucket-id hud-draw-hud-alpha)
-              #f
+              (the-as string #f)
               arg0
               )
             )
@@ -664,7 +667,7 @@
           (set-width! s5-1 465)
           (set-height! s5-1 70)
           (set! (-> s5-1 flags) (font-flags kerning middle large ff12))
-          (print-game-text s4-1 s5-1 #f 44 (bucket-id hud-draw-hud-alpha) #f arg0)
+          (print-game-text s4-1 s5-1 #f 44 (bucket-id hud-draw-hud-alpha) (the-as string #f) arg0)
           )
         )
       )
