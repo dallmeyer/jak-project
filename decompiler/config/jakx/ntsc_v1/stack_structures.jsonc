@@ -1278,6 +1278,10 @@
   "(method 61 v-drone)": [[16, "vehicle-thruster-work"]],
   "(method 101 vehicle)": [[32, ["inline-array", "spark-launch-params", 2]]],
   "(method 114 wvehicle)": [[16, "tire-trail-stack"]],
+  "(method 252 wvehicle)": [[16, "matrix"]],
+  "(method 265 wvehicle)": [[16, "matrix"]],
+
+
   "(method 18 tire-trail)": [[16, ["inline-array", "vector", 2]]],
   "(method 113 wvehicle)": [
     [16, ["inline-array", "matrix", 1]],

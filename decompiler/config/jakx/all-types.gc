@@ -46339,8 +46339,8 @@
    (vehicle-unk-handle1             handle 1                                    :offset 752) ;; dumb
    (impact-proc                     handle                                      :offset 768) ;; handle
    (net-player                      handle                                      :offset-assert 776) ;; probably net-player
-   (vehicle-float-7                 float                                       :offset-assert 780) ;; used as float in (method 101 vehicle)
-   (impact-time                     uint32                                      :offset-assert 788)
+   (vehicle-float-7                 float                                       :offset 784)
+   (impact-time                     uint32                                      :offset 788)
    (prev-impact-time                uint32                                      :offset-assert 792)
    (pad8 uint32 3)
    (offscreen-time                  uint32                                      :offset-assert 808)
@@ -47316,6 +47316,7 @@
 (declare-type wvehicle-probe-work structure)
 (declare-type wvehicle-physics-work structure)
 (declare-type wvehicle-part-work structure)
+(declare-type wvehicle-wheel-launcher-spec structure)
 (deftype wvehicle (vehicle)
   ((net-extra                      wvehicle-net-extra        :inline :offset-assert 2140)
    (antenna                        handle                            :offset-assert 2152)
@@ -47490,20 +47491,20 @@
     (wvehicle-method-249 (_type_ vector float int) none) ;; 249
     (wvehicle-method-250 (_type_) none) ;; 250
     (wvehicle-method-251 (_type_ vector vector) none) ;; 251
-    (wvehicle-method-252 (_type_) none) ;; 252
-    (wvehicle-method-253 (_type_) none) ;; 253
-    (wvehicle-method-254 (_type_ wvehicle-part-work) none) ;; 254
-    (wvehicle-method-255 (_type_) none) ;; 255
+    (wvehicle-method-252 (_type_ wvehicle-part-work wvehicle-part-work wvehicle-wheel-launcher-spec) none) ;; 252
+    (wvehicle-method-253 (_type_ wvehicle-part-work wvehicle-part-work) none) ;; 253
+    (wvehicle-method-254 (_type_ wvehicle-part-work wvehicle-part-work) none) ;; 254
+    (wvehicle-method-255 (_type_ wvehicle-part-work wvehicle-part-work) none) ;; 255
     (wvehicle-method-256 (_type_) none) ;; 256
-    (wvehicle-method-257 (_type_) none) ;; 257
-    (wvehicle-method-258 (_type_) none) ;; 258
+    (wvehicle-method-257 (_type_ ) none) ;; 257
+    (wvehicle-method-258 (_type_ wvehicle-part-work wvehicle-part-work) none) ;; 258
     (wvehicle-method-259 (_type_) none) ;; 259
     (wvehicle-method-260 (_type_) none) ;; 260
     (wvehicle-method-261 (_type_) none) ;; 261
     (wvehicle-method-262 (_type_ int) symbol) ;; 262
     (wvehicle-method-263 (_type_) none) ;; 263
     (wvehicle-method-264 (_type_) none) ;; 264
-    (wvehicle-method-265 (_type_) none) ;; 265
+    (wvehicle-method-265 (_type_ vector wvehicle-part-work) none) ;; 265
     (wvehicle-method-266 (_type_) none) ;; 266
     (wvehicle-method-267 (_type_) none) ;; 267
     (wvehicle-method-268 (_type_) none) ;; 268
@@ -58619,7 +58620,7 @@
 (deftype wvehicle-wheel-launcher-spec (structure)
   ((mat                    matrix              :offset-assert 0)
    (particle-system        sparticle-system    :offset-assert 4) ;; guessed by decompiler
-   (streak-system          basic               :offset-assert 8)
+   (streak-system          sparticle-launcher  :offset-assert 8)
    (launcher               sparticle-launcher  :offset-assert 12) ;; guessed by decompiler
    (num-spec               sp-field-init-spec  :offset-assert 16)
    (r-spec                 sp-field-init-spec  :offset-assert 20)
@@ -58630,8 +58631,8 @@
    (scale-y-spec           sp-field-init-spec  :offset-assert 40)
    (fade-a-spec            sp-field-init-spec  :offset-assert 44)
    (timer-spec             sp-field-init-spec  :offset-assert 48)
-   (ptr-part-birth-accum   uint32              :offset-assert 52)
-   (ptr-streak-birth-accum uint32              :offset-assert 56)
+   (ptr-part-birth-accum   (pointer float)              :offset-assert 52)
+   (ptr-streak-birth-accum (pointer float)              :offset-assert 56)
    )
   :pack-me
   :method-count-assert 9

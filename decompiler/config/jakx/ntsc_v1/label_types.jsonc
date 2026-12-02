@@ -1292,6 +1292,13 @@
   ],
   "wvehicle-weapons-util": [["L353", "attack-info"]],
   "wvehicle-weapons-aux": [["L358", "vector"]],
+  "wvehicle-effects": [
+    ["L177", "vector"],
+    ["L178", "vector"],
+    ["L179", "vector"],
+    ["L180", "vector"],
+    ["L181", "vector"]
+  ],
   "wvehicle-weapons": [
     ["L804", "attack-info"],
     ["L811", "attack-info"],
